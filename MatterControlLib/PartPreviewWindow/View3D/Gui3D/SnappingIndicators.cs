@@ -127,7 +127,7 @@ namespace MatterHackers.MatterControl.PartPreviewWindow
 		private void Object3DControl_BeforeDraw(object drawingWidget, DrawEventArgs drawEvent)
 		{
 			if (Object3DControlContext.Scene.SelectedItem != null
-				&& Object3DControlContext.SnapGridDistance > 0
+				&& (Object3DControlContext.SnapGridDistance > 0 || Keyboard.IsKeyDown(Keys.Alt))
 				&& meshSelectInfo?.DownOnPart == true)
 			{
 				if (drawEvent != null)

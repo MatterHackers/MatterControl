@@ -1535,7 +1535,7 @@ namespace MatterHackers.MatterControl.PartPreviewWindow
 						&& ModifierKeys == Keys.Shift)
 						|| (TrackballTumbleWidget.TransformState == TrackBallTransformType.None
 							&& ModifierKeys != Keys.Control
-							&& ModifierKeys != Keys.Alt))
+							&& (ModifierKeys != Keys.Alt || mouseEvent.Button == MouseButtons.Left)))
 					{
 						if (!this.Object3DControlLayer.MouseDownOnObject3DControlVolume)
 						{
@@ -1792,7 +1792,7 @@ namespace MatterHackers.MatterControl.PartPreviewWindow
 
 				Vector3 delta = info.HitPosition - CurrentSelectInfo.PlaneDownHitPos;
 
-				double snapGridDistance = this.Object3DControlLayer.SnapGridDistance;
+				double snapGridDistance = Keyboard.IsKeyDown(Keys.Alt) ? 0.01 : this.Object3DControlLayer.SnapGridDistance;
 				if (snapGridDistance > 0)
 				{
 					// snap this position to the grid
