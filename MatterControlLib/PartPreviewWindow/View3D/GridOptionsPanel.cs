@@ -93,6 +93,8 @@ namespace MatterHackers.MatterControl.PartPreviewWindow
 				ToolTipText = "Snap Grid".Localize() + " = " + textButton.Text;
 			}
 
+			ToolTipText += "\n" + "Hold Alt while dragging on the bed to snap to 0.01 mm".Localize();
+
 			popupMenu?.Close();
 			popupMenu = null;
 		}
