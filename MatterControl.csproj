@@ -129,12 +129,17 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
-	<Target Name="WriteToFile" BeforeTargets="PreBuildEvent">
+	<Target Name="WriteToFile" BeforeTargets="CoreCompile">
 		<ItemGroup>
-			<AssemblyAttributes Include="MatterHackers.MatterControl.MainOutputDirectory">
+			<MainOutputAttribute Include="MatterHackers.MatterControl.MainOutputDirectory">
 				<_Parameter1>$(OutputPath)</_Parameter1>
-				<_Parameter2>$(SolutionDir)</_Parameter2>
-			</AssemblyAttributes>
+				<_Parameter2>$(MSBuildProjectDirectory)\</_Parameter2>
+			</MainOutputAttribute>
+		</ItemGroup>
+		<WriteCodeFragment Language="C#" OutputFile="$(IntermediateOutputPath)MainOutputDirectory.g.cs" AssemblyAttributes="@(MainOutputAttribute)" />
+		<ItemGroup>
+			<Compile Include="$(IntermediateOutputPath)MainOutputDirectory.g.cs" />
+			<FileWrites Include="$(IntermediateOutputPath)MainOutputDirectory.g.cs" />
 		</ItemGroup>
 	</Target>
 </Project>
